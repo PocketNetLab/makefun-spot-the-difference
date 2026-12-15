@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Lantern Twins</h1>
+      <p id="tagline">Spot the difference &middot; click either picture</p>
+    </div>
+    <nav id="levels" aria-label="Levels">
+      <button class="level-tab" data-level="0">1 &middot; Lantern Market</button>
+      <button class="level-tab" data-level="1">2 &middot; Harbor Dawn</button>
+      <button class="level-tab" data-level="2">3 &middot; Rain Garden</button>
+    </nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div id="remaining-pill"><span id="remaining-count">7</span><span id="remaining-label">still to find</span></div>
+    <div class="hud-stat"><span class="hud-name">Found</span><span id="found-count">0 / 7</span></div>
+    <div class="hud-stat"><span class="hud-name">Time</span><span id="timer">0:00</span></div>
+    <div class="hud-stat"><span class="hud-name">Score</span><span id="score">0</span></div>
+    <div class="hud-stat"><span class="hud-name">Mistakes</span><span id="mistakes">0</span></div>
+    <div id="dots" aria-hidden="true"></div>
+    <button id="hint-btn" type="button">Hint (H) &middot; <span id="hints-left">3</span></button>
+    <button id="restart-btn" type="button">Restart (R)</button>
+  </section>
+
+  <section id="board">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="560" height="400"></canvas>
+      <figcaption>Picture A</figcaption>
+    </figure>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="560" height="400"></canvas>
+      <figcaption>Picture B</figcaption>
+    </figure>
+    <div id="win-overlay" hidden>
+      <h2 id="win-title">Scene complete!</h2>
+      <p id="win-detail"></p>
+      <button id="next-btn" type="button">Next scene (N)</button>
+    </div>
+  </section>
+
+  <p id="message" role="status">Two pictures, a handful of quiet changes. Find them all — a wrong click costs 5 seconds.</p>
+  <footer id="help">Mouse: click a difference on either side &middot; Keys: 1/2/3 scene, H hint, R restart, M mute</footer>
+</main>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

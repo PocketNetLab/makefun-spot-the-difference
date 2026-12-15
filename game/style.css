@@ -1,0 +1,58 @@
+/* Lantern Twins layout: warm night-market frame around two picture panels. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #f6ead2;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(1100px 620px at 50% -8%, #3b2a5e 0%, #1d1738 55%, #120e26 100%);
+}
+#app { max-width: 1220px; margin: 0 auto; padding: 14px 18px 10px; }
+#topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#brand h1 { margin: 0; font-size: 34px; letter-spacing: .5px; color: #ffd98a; text-shadow: 0 2px 14px rgba(255,166,66,.45); }
+#tagline { margin: 2px 0 0; color: #cbbce6; font-style: italic; font-size: 15px; }
+#levels { display: flex; gap: 8px; }
+.level-tab, #hint-btn, #restart-btn, #next-btn {
+  font: inherit; cursor: pointer; color: #f6ead2; background: #2c2150;
+  border: 1px solid #6d5aa8; border-radius: 999px; padding: 7px 14px; font-size: 14px;
+}
+.level-tab:hover, #hint-btn:hover, #restart-btn:hover, #next-btn:hover { background: #3a2c68; }
+.level-tab.active { background: #b3541e; border-color: #ffb066; color: #fff4e0; }
+#hud {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin: 12px 0 10px; padding: 8px 14px;
+  background: rgba(20, 14, 44, .72); border: 1px solid #4c3d80; border-radius: 14px;
+}
+#remaining-pill {
+  display: flex; align-items: baseline; gap: 8px; padding: 4px 16px 6px;
+  background: linear-gradient(180deg, #e07b2a, #b3541e); border-radius: 999px;
+  box-shadow: 0 3px 14px rgba(224,123,42,.5);
+}
+#remaining-count { font-size: 30px; font-weight: bold; color: #fff8ea; line-height: 1; }
+#remaining-label { font-size: 14px; color: #ffe3c2; }
+.hud-stat { display: flex; flex-direction: column; line-height: 1.15; }
+.hud-name { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: #a793d6; }
+.hud-stat span:last-child { font-size: 19px; color: #fff3da; }
+#dots { display: flex; gap: 6px; margin-left: auto; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #8d79c4; background: transparent; }
+.dot.found { background: #ffd166; border-color: #ffd166; box-shadow: 0 0 8px rgba(255,209,102,.8); }
+#board { position: relative; display: flex; gap: 14px; justify-content: center; }
+.panel-wrap { margin: 0; flex: 1 1 0; max-width: 590px; }
+.panel-wrap canvas {
+  width: 100%; height: auto; display: block; cursor: crosshair;
+  border: 3px solid #8a6d3b; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,217,138,.25);
+  background: #241b45;
+}
+.panel-wrap figcaption { text-align: center; color: #cbbce6; font-size: 13px; margin-top: 4px; letter-spacing: 2px; text-transform: uppercase; }
+#win-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px;
+  background: rgba(16, 10, 36, .78); border-radius: 12px; text-align: center;
+}
+#win-overlay[hidden] { display: none; }
+#win-overlay h2 { margin: 0; font-size: 40px; color: #ffd98a; }
+#win-detail { margin: 0 0 6px; font-size: 17px; color: #f6ead2; }
+#next-btn { background: #b3541e; border-color: #ffb066; font-size: 16px; padding: 9px 22px; }
+#message { text-align: center; font-size: 16px; color: #ffe9c4; margin: 10px 0 2px; min-height: 22px; }
+#help { text-align: center; color: #8f7cc0; font-size: 12.5px; margin-top: 4px; }
+.shake { animation: shake .32s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
